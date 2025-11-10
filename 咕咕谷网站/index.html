@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>记账本</title>
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1 class="title">记账本</h1>
+        <form id="entryForm" class="form" action="#" method="get">
+          <div class="field">
+            <label for="income">收入</label>
+            <input id="income" name="income" type="number" inputmode="decimal" placeholder="例如：500.00" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="expense">支出</label>
+            <input id="expense" name="expense" type="number" inputmode="decimal" placeholder="例如：120.50" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="category">分类</label>
+            <select id="category" name="category">
+              <option value="">选择分类</option>
+              <option value="餐饮">餐饮</option>
+              <option value="交通">交通</option>
+              <option value="娱乐">娱乐</option>
+              <option value="工资收入">工资收入</option>
+              <option value="银行收入">银行收入</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="note">备注</label>
+            <input id="note" name="note" type="text" placeholder="补充说明（可选）">
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn" data-role="submit">添加</button>
+            <button type="button" class="btn btn--ghost" data-action="cancel" hidden>取消编辑</button>
+          </div>
+        </form>
+
+        <div class="hint">
+          提示：点击“添加”后，数据会显示在下方表格（本地临时展示）。
+        </div>
+
+        <section class="records">
+          <h2 class="subtitle">账单记录</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>日期时间</th>
+                  <th>收入</th>
+                  <th>支出</th>
+                  <th>分类</th>
+                  <th>备注</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody">
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
+

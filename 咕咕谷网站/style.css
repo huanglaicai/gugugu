@@ -1,0 +1,276 @@
+/* 全局基础样式与主题色 */
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --border: #e5e7eb;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Heiti SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, #e8efff 0%, transparent 60%), radial-gradient(900px 500px at 110% 10%, #ffe9f2 0%, transparent 60%), var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 容器与卡片布局 */
+.container {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 表单布局 */
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 14px;
+  color: #111827;
+}
+
+input,
+select {
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+select:focus {
+  border-color: #bfd2ff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+/* 操作区 */
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+}
+
+.btn:hover {
+  background: var(--primary-600);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--ghost {
+  margin-left: 12px;
+  color: var(--primary);
+  background: #f1f5ff;
+  border-color: #dbeafe;
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: #e0ecff;
+}
+
+.btn--ghost:active {
+  background: #d2e2ff;
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .card {
+    padding: 22px;
+  }
+  .form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .actions {
+    justify-content: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    width: 100%;
+  }
+  .btn--ghost {
+    margin-left: 0;
+  }
+}
+
+/* 表格区域 */
+.records {
+  margin-top: 18px;
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #111827;
+}
+
+.table-wrap {
+  overflow: visible;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  background: transparent;
+}
+
+.table thead th {
+  background: #f1f5f9;
+  color: #1f2937;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 13px 14px;
+}
+
+.table tbody tr {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.table tbody tr:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.18);
+}
+
+.table tbody td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table tbody td:first-child {
+  border-left: 1px solid #e5e7eb;
+  border-radius: 12px 0 0 12px;
+}
+
+.table tbody td:last-child {
+  border-right: 1px solid #e5e7eb;
+  border-radius: 0 12px 12px 0;
+}
+
+.table tbody tr:hover td {
+  border-color: #dbeafe;
+}
+
+.table td.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: none;
+  padding-right: 18px;
+}
+
+.table td.actions button {
+  padding: 4px 11px;
+  font-size: 13px;
+  line-height: 1.2;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  background: #eef2ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.06s ease;
+}
+
+.table td.actions button:hover {
+  background: #e0e7ff;
+}
+
+.table td.actions button:active {
+  transform: translateY(1px);
+}
+
+
